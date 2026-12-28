@@ -6,7 +6,18 @@
 
 Share files over local Wi-Fi with people nearby. Only the Android host needs the app. Everyone else can join from a browser on iPhone, Android, Mac or Windows.
 
-For example, choose a video on your Mac and let a friend request it on their iPhone. The video travels directly between the two browsers over WebRTC. The Android host coordinates the room without storing a copy of the video.
+## See it in action
+
+With **Ask every time**, the recipient requests a file and the sender decides whether to allow that download. The video goes directly between the two devices, without a copy on the host.
+
+<table>
+  <tr>
+    <td width="54%" valign="top"><strong>1 · Request a file</strong><br><br><img src="docs/screenshots/request.png" width="100%" alt="Recipient sees Trip highlights.mp4 from the MacBook and taps Request."></td>
+    <td width="46%" valign="top"><strong>2 · Approve once</strong><br><br><img src="docs/screenshots/approve.png" width="100%" alt="Sender can allow the iPhone to download the video once or decline."><br><br><strong>3 · Open the download</strong><br><br><img src="docs/screenshots/received.png" width="100%" alt="Downloads shows the filename, sender, size, time and Open button."></td>
+  </tr>
+</table>
+
+*AirBridge v11 browser screens from a local test room with a sample video.*
 
 ## Start a room
 
