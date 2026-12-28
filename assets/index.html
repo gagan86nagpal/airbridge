@@ -1,0 +1,1319 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  /><title>AirBridge · Direct</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0 auto;
+      padding: 32px 18px 64px;
+      max-width: 760px;
+      background: #f5f5f7;
+      color: #17171a;
+      font:
+        16px/1.36 -apple-system,
+        BlinkMacSystemFont,
+        system-ui,
+        sans-serif;
+    }
+    header,
+    .row,
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    header {
+      font-weight: 700;
+      font-size: 21px;
+      letter-spacing: -0.8px;
+      margin-bottom: 30px;
+    }
+    header span {
+      font-weight: 500;
+      font-size: 13px;
+      color: #39715c;
+      background: #e1f4ea;
+      padding: 6px 11px;
+      border-radius: 24px;
+      letter-spacing: 0;
+    }
+    section {
+      background: white;
+      border-radius: 23px;
+      margin: 8px 0 22px;
+      padding: 18px;
+      box-shadow: 0 2px 8px #23364d06;
+    }
+    h1 {
+      font-size: 32px;
+      letter-spacing: -1.2px;
+      margin: 8px 0;
+    }
+    h2 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 550;
+      color: #63636b;
+      margin: 24px 0 6px 12px;
+    }
+    p,
+    small,
+    footer {
+      color: #686871;
+      font-size: 14px;
+    }
+    p {
+      margin: 7px 0 14px;
+    }
+    small {
+      display: block;
+      margin-top: 3px;
+    }
+    input,
+    button,
+    a {
+      font: inherit;
+      border: 0;
+      border-radius: 13px;
+      padding: 12px 16px;
+      text-decoration: none;
+    }
+    input {
+      display: block;
+      background: #f1f1f5;
+      width: 100%;
+      margin: 8px 0 16px;
+    }
+    button,
+    a {
+      font-weight: 550;
+      background: #eaf2ff;
+      color: #0562cc;
+      cursor: pointer;
+      text-align: center;
+    }
+    button:disabled {
+      opacity: 0.45;
+    }
+    .blue,
+    a {
+      background: #0672e5;
+      color: white;
+    }
+    .red {
+      color: #c02a29;
+      background: #fff0ef;
+    }
+    .wide {
+      width: 100%;
+    }
+    label {
+      font-size: 14px;
+    }
+    #login {
+      max-width: 420px;
+      margin: 10vh auto;
+    }
+    #hero {
+      text-align: center;
+      padding: 24px 18px;
+    }
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      margin: auto;
+      color: #fff;
+      background: linear-gradient(145deg, #62b6ff, #0065da);
+      font-size: 30px;
+    }
+    #policy {
+      display: flex;
+      background: #eeeef2;
+      padding: 3px;
+      border-radius: 12px;
+      margin: 14px 0;
+      gap: 2px;
+    }
+    #policy button {
+      flex: 1;
+      background: none;
+      color: #333338;
+      font-size: 14px;
+      padding: 9px 2px;
+      border-radius: 9px;
+    }
+    #policy button.on {
+      background: white;
+      box-shadow: 0 1px 5px #0002;
+    }
+    #peers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    #peers span {
+      font-size: 13px;
+      padding: 7px 12px;
+      background: #e7e8ed;
+      border-radius: 20px;
+    }
+    .item {
+      padding: 15px 0;
+      border-bottom: 1px solid #eeeef2;
+      overflow-wrap: anywhere;
+    }
+    .item:first-child {
+      padding-top: 0;
+    }
+    .item:last-child {
+      border: 0;
+      padding-bottom: 0;
+    }
+    .actions {
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .item button,
+    .item a {
+      font-size: 14px;
+      padding: 10px 14px;
+    }
+    .row > div {
+      min-width: 0;
+    }
+    .row > button {
+      flex-shrink: 0;
+    }
+    progress {
+      width: 100%;
+      accent-color: #0672e5;
+      margin-top: 8px;
+    }
+    #alert,
+    #error {
+      color: #c02a29;
+    }
+    #alert {
+      position: sticky;
+      top: 5px;
+      background: #fff3ea;
+      z-index: 1;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    #alert:empty,
+    [hidden] {
+      display: none !important;
+    }
+    footer {
+      text-align: center;
+      font-size: 12px;
+    }
+    strong {
+      letter-spacing: -0.2px;
+    }
+    #me {
+      overflow-wrap: anywhere;
+    }
+    a {
+      display: inline-block;
+    }
+    #room {
+      overflow-wrap: anywhere;
+    }
+    details {
+      background: white;
+      padding: 15px 17px;
+      margin: 12px 0;
+      border-radius: 18px;
+    }
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+    }
+    details section {
+      padding: 6px 0 0;
+      margin: 0;
+      box-shadow: none;
+    }
+    #locationHint {
+      padding: 8px 0 12px;
+    }
+    dialog {
+      border: none;
+      border-radius: 18px;
+      max-width: min(92vw, 850px);
+      width: fit-content;
+    }
+    dialog::backdrop {
+      background: #101523b8;
+    }
+    #media > * {
+      display: block;
+      max-width: 80vw;
+      max-height: 68vh;
+      margin: 12px auto;
+    }
+    #previewTitle {
+      overflow-wrap: anywhere;
+    }
+    .item small {
+      overflow-wrap: anywhere;
+    }
+  </style>
+  <header>
+    AirBridge <span id="badge">Direct</span
+    ><button
+      id="leave"
+      class="red"
+      hidden
+      style="padding: 8px 12px; font-size: 14px"
+    >
+      Leave room
+    </button>
+  </header>
+  <section id="login">
+    <h1>Join room</h1>
+    <form id="join">
+      <label
+        >Device name<input
+          id="name"
+          required
+          maxlength="30"
+          autocomplete="off" /></label
+      ><label id="codebox"
+        >Room code<input
+          id="code"
+          inputmode="numeric"
+          maxlength="6"
+          pattern="[0-9]{6}"
+          autocomplete="off" /></label
+      ><button class="blue wide">Join</button>
+    </form>
+    <p id="error"></p>
+  </section>
+  <div id="room" hidden>
+    <details hidden id="hostPanel" open>
+      <summary id="network">Host controls</summary>
+      <p id="address"></p>
+      <div class="actions">
+        <button id="wifiQR">1 · Wi-Fi QR</button
+        ><button id="roomQR">2 · Room QR</button>
+      </div>
+      <div class="actions">
+        <label
+          ><input
+            id="broadcast"
+            type="checkbox"
+            style="display: inline; width: auto; accent-color: #0878e8"
+          />
+          Show activity to everyone</label
+        ><button id="hostHistory">Host history</button
+        ><button id="shareApp">Share AirBridge</button>
+      </div>
+    </details>
+    <p id="alert" role="alert"></p>
+    <details open id="work" hidden>
+      <summary id="workTitle">Transfers</summary>
+      <div id="asks"></div>
+      <div id="active"></div>
+    </details>
+    <details id="downloads" open hidden>
+      <summary id="downloadsTitle">Downloads</summary>
+      <section>
+        <small id="locationHint"></small>
+        <div id="received"></div>
+      </section>
+    </details>
+    <dialog id="preview">
+      <div class="row">
+        <strong id="previewTitle"></strong
+        ><button id="closePreview">Close</button>
+      </div>
+      <div id="media"></div>
+    </dialog>
+    <section id="hero">
+      <div class="mark">↑</div>
+      <h1>Share directly</h1>
+      <small>Only names and sizes are listed.</small>
+      <div id="policy">
+        <button class="on" id="ask">Ask every time</button
+        ><button id="all">Allow everyone</button>
+      </div>
+      <button class="blue wide" id="pickBtn">Choose files</button
+      ><input multiple type="file" id="pick" hidden />
+    </section>
+    <h2>Shared files</h2>
+    <section id="files">Nothing shared yet</section>
+    <details
+      id="feed"
+      hidden
+      style="background: white; padding: 16px; border-radius: 18px"
+    >
+      <summary id="feedTitle" style="cursor: pointer; font-weight: 600">
+        Transfers
+      </summary>
+      <div id="activity"></div>
+    </details>
+    <details id="historyPanel">
+      <summary id="historyTitle">History</summary>
+      <div id="historyRows"></div>
+    </details>
+    <h2 id="me">Devices</h2>
+    <div id="peers"></div>
+  </div>
+  <footer>
+    <p>
+      Keep this tab open. The host logs transfer details, not file contents.
+    </p>
+    Direct · v10
+  </footer>
+  <script>
+    const native = window.PixelNative;
+    const $ = (id) => document.getElementById(id),
+      qr = location.hash.slice(1),
+      ua = navigator.userAgent;
+    $("name").value = /iPhone/.test(ua)
+      ? "iPhone"
+      : /iPad/.test(ua)
+        ? "iPad"
+        : /Android/.test(ua)
+          ? "Android"
+          : /Mac/.test(ua)
+            ? "MacBook"
+            : /Windows/.test(ua)
+              ? "Windows"
+              : "Guest";
+    if (qr) {
+      history.replaceState(null, "", "/");
+      $("codebox").hidden = true;
+    } else $("code").required = true;
+    const el = (tag, text, cls) => {
+      const n = document.createElement(tag);
+      if (text != null) n.textContent = text;
+      if (cls) n.className = cls;
+      return n;
+    };
+    const fmt = (n) =>
+      n < 1e6
+        ? (n / 1000).toFixed(1) + " KB"
+        : n < 1e9
+          ? (n / 1e6).toFixed(1) + " MB"
+          : (n / 1e9).toFixed(2) + " GB";
+    function warn(e) {
+      $("alert").textContent = e.message || String(e);
+    }
+    function button(label, fn, cls) {
+      let b = el("button", label, cls);
+      b.onclick = async () => {
+        b.disabled = true;
+        try {
+          await fn();
+          sync();
+        } catch (e) {
+          warn(e);
+        } finally {
+          b.disabled = false;
+        }
+      };
+      return b;
+    }
+    async function api(path, data, ms = 8500) {
+      if (native) {
+        if (path === "join") return "";
+        let reply = native.call(path, JSON.stringify(data || {}));
+        if (reply.startsWith("!")) throw Error(reply.slice(1));
+        return reply;
+      }
+      const c = new AbortController(),
+        timer = setTimeout(() => c.abort(), ms);
+      try {
+        const r = await fetch("/" + path, {
+          signal: c.signal,
+          cache: "no-store",
+          ...(data
+            ? {
+                method: "POST",
+                headers: { "X-Room": "1" },
+                body: JSON.stringify(data),
+              }
+            : {}),
+        });
+        let t = await r.text();
+        if (!r.ok) throw Error(t);
+        return t;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+    const act = (op, id, extra = {}) => api("act", { op, id, ...extra });
+    const local = new Map(),
+      links = new Map(),
+      saved = new Map(),
+      targets = new Map(),
+      notices = new Map();
+    let available = false,
+      open = false,
+      polling = false,
+      last = "",
+      connected = false,
+      broken = false;
+    let pollTimer;
+    $("leave").onclick = async () => {
+      if (native) {
+        native.control("end");
+        return;
+      }
+      if (
+        !confirm(
+          "Leave this room? Your shares and transfers will stop. Check your browser downloads first.",
+        )
+      )
+        return;
+      connected = false;
+      clearInterval(pollTimer);
+      $("leave").disabled = true;
+      for (const id of new Set([...links.keys(), ...targets.keys()]))
+        closePeer(id);
+      local.clear();
+      for (const file of saved.values())
+        if (file.url) URL.revokeObjectURL(file.url);
+      saved.clear();
+      try {
+        await api("leave", {}, 3500);
+      } catch (e) {
+        if (
+          !confirm(
+            "You are disconnected locally. The host may show you for 30 seconds. Return to Join?",
+          )
+        ) {
+          $("leave").disabled = false;
+          $("room").hidden = true;
+          return;
+        }
+      }
+      location.replace("/");
+    };
+    function report(p) {
+      if (p.dead || p.finished || p.reporting || !p.n || p.reported === p.n)
+        return;
+      p.reporting = true;
+      let bytes = p.n;
+      act("progress", p.id, { bytes })
+        .then(() => (p.reported = bytes))
+        .catch(() => {})
+        .finally(() => (p.reporting = false));
+    }
+    const CAP = 50000000000;
+    async function temporaryWriter(size) {
+      const estimate = await navigator.storage?.estimate?.().catch(() => null);
+      if (estimate && estimate.quota - estimate.usage < size)
+        throw Error("Not enough browser storage. Free space and retry.");
+      const db = await new Promise((resolve, reject) => {
+        let req = indexedDB.open("AirBridge-receive", 1);
+        req.onupgradeneeded = () => req.result.createObjectStore("parts");
+        req.onerror = () => reject(req.error);
+        req.onsuccess = () => resolve(req.result);
+      });
+      const key = Date.now() + "-" + Math.random();
+      let batch = [],
+        length = 0,
+        count = 0,
+        closed = false,
+        useBytes = false;
+      function tx(method, index, data) {
+        return new Promise((resolve, reject) => {
+          const t = db.transaction("parts", "readwrite"),
+            o = t.objectStore("parts");
+          let q =
+            method === "put"
+              ? o.put(data, [key, index])
+              : o[method]([key, index]);
+          t.oncomplete = () => resolve(q.result);
+          t.onabort = () => reject(t.error || Error("Storage unavailable"));
+        });
+      }
+      async function flush() {
+        if (!length) return;
+        let blob = new Blob(batch);
+        batch = [];
+        length = 0;
+        if (!useBytes) {
+          try {
+            await tx("put", count, blob);
+          } catch (e) {
+            if (count || e.name === "QuotaExceededError") throw e;
+            useBytes = true;
+          }
+        }
+        if (useBytes) await tx("put", count, await blob.arrayBuffer());
+        count++;
+      }
+      async function abort() {
+        if (closed) return;
+        closed = true;
+        batch = [];
+        try {
+          await new Promise((resolve, reject) => {
+            const t = db.transaction("parts", "readwrite");
+            t.objectStore("parts").delete(
+              IDBKeyRange.bound([key, 0], [key, Number.MAX_SAFE_INTEGER]),
+            );
+            t.oncomplete = resolve;
+            t.onabort = reject;
+          });
+        } finally {
+          db.close();
+        }
+      }
+      return {
+        abort,
+        async write(data) {
+          if (closed) throw Error("Stopped");
+          batch.push(data);
+          length += data.byteLength;
+          if (length >= 4194304) await flush();
+        },
+        async close() {
+          await flush();
+          const parts = [];
+          for (let n = 0; n < count; n++) {
+            let v = await tx("get", n);
+            if (!v) throw Error("Incomplete disk write");
+            parts.push(useBytes ? new Blob([v]) : v);
+          }
+          let blob = new Blob(parts, { type: "application/octet-stream" });
+          if (blob.size !== size) throw Error("File size mismatch");
+          await abort();
+          return URL.createObjectURL(blob);
+        },
+      };
+    }
+
+    function choose(v) {
+      open = v;
+      $("all").classList.toggle("on", v);
+      $("ask").classList.toggle("on", !v);
+    }
+    $("all").onclick = () => choose(true);
+    $("ask").onclick = () => choose(false);
+    $("pickBtn").onclick = () => $("pick").click();
+    $("pick").onchange = async () => {
+      const policy = open;
+      try {
+        for (let f of Array.from($("pick").files)) {
+          if (f.size > CAP) throw Error("Maximum file size: 50 GB");
+          let id = await act("share", "", {
+            name: f.name,
+            size: f.size,
+            open: policy,
+          });
+          local.set(id, f);
+        }
+        sync();
+      } catch (e) {
+        warn(e);
+      }
+    };
+    function closePeer(id) {
+      let p = links.get(id);
+      if (p) {
+        p.dead = true;
+        clearTimeout(p.timeout);
+        p.pc.close();
+        p.parts = [];
+        links.delete(id);
+      }
+      let w = targets.get(id);
+      targets.delete(id);
+      if (w) w.abort().catch(() => {});
+    }
+    function cancel(id, op = "cancel") {
+      closePeer(id);
+      return act(op, id);
+    }
+    function fail(id, e) {
+      if (!links.has(id)) return;
+      notices.set(id, e.message || "Connection failed");
+      warn(e);
+      cancel(id, "fail").catch(() => {});
+      last = "";
+      sync();
+    }
+    function timeout(p) {
+      clearTimeout(p.timeout);
+      p.timeout = setTimeout(
+        () =>
+          fail(
+            p.id,
+            Error(
+              "No direct connection. Try the same private Wi-Fi and keep both tabs open.",
+            ),
+          ),
+        30000,
+      );
+    }
+    async function description(pc, desc) {
+      await pc.setLocalDescription(desc);
+      if (pc.iceGatheringState !== "complete")
+        await new Promise((resolve) => {
+          const done = () => {
+              pc.removeEventListener("icegatheringstatechange", check);
+              resolve();
+            },
+            check = () => {
+              if (pc.iceGatheringState === "complete") done();
+            };
+          pc.addEventListener("icegatheringstatechange", check);
+          setTimeout(done, 4000);
+          check();
+        });
+      return pc.localDescription.sdp;
+    }
+    async function remote(pc, t, type) {
+      await pc.setRemoteDescription({ type, sdp: t.sdp });
+      if (!t.address) return;
+      for (const line of t.sdp.split("\n")) {
+        if (!line.startsWith("a=candidate:")) continue;
+        const fields = line.trim().slice(2).split(" ");
+        if (!fields[4]?.endsWith(".local") || fields[2].toLowerCase() !== "udp")
+          continue;
+        fields[4] = t.address;
+        await pc
+          .addIceCandidate({ candidate: fields.join(" "), sdpMLineIndex: 0 })
+          .catch(() => {});
+      }
+    }
+    function start(t, f) {
+      if (!available) return;
+      const pc = new RTCPeerConnection({ iceServers: [] }),
+        p = {
+          id: t.id,
+          sender: t.sender,
+          peer: t.peer,
+          pc,
+          parts: [],
+          n: 0,
+          tail: Promise.resolve(),
+          file: f,
+          dead: false,
+        };
+      links.set(t.id, p);
+      timeout(p);
+      pc.onconnectionstatechange = () => {
+        if (pc.connectionState === "failed")
+          fail(t.id, Error("Direct connection failed"));
+      };
+      const run = async () => {
+        if (t.sender) {
+          const file = local.get(f.id);
+          if (!file) throw Error("Source tab not available");
+          const ch = pc.createDataChannel("file", { ordered: true });
+          p.ack = 0;
+          ch.onmessage = (e) => {
+            let n = Number(e.data);
+            if (Number.isSafeInteger(n) && n >= p.ack && n <= p.n) {
+              p.ack = n;
+              timeout(p);
+            }
+          };
+          ch.onopen = async () => {
+            try {
+              let reader = file.stream().getReader();
+              while (true) {
+                const { done, value } = await reader.read();
+                if (done) break;
+                for (let off = 0; off < value.length; off += 16384) {
+                  while (
+                    (ch.bufferedAmount > 1048576 || p.n - p.ack >= 8388608) &&
+                    !p.dead
+                  )
+                    await new Promise((r) => setTimeout(r, 8));
+                  if (p.dead) {
+                    reader.cancel();
+                    return;
+                  }
+                  let piece = value.subarray(off, off + 16384);
+                  ch.send(piece);
+                  p.n += piece.length;
+                  timeout(p);
+                }
+              }
+              ch.send("end");
+            } catch (e) {
+              fail(t.id, e);
+            }
+          };
+          await act("offer", t.id, {
+            sdp: await description(pc, await pc.createOffer()),
+          });
+        } else {
+          pc.ondatachannel = (e) => {
+            if (p.ch) {
+              e.channel.close();
+              return;
+            }
+            let ch = (p.ch = e.channel);
+            ch.binaryType = "arraybuffer";
+            ch.onmessage = (ev) => {
+              p.tail = p.tail
+                .then(async () => {
+                  if (p.dead || p.finished) return;
+                  timeout(p);
+                  let w = targets.get(t.id);
+                  if (native) {
+                    if (!w) throw Error("Download cancelled");
+                    w.start(t.id);
+                  }
+                  if (ev.data === "end") {
+                    if (p.n !== f.size) throw Error("Incomplete file");
+                    p.finished = true;
+                    clearTimeout(p.timeout);
+                    if (w) {
+                      let url = await w.close();
+                      targets.delete(t.id);
+                      received(t, f, url);
+                    } else {
+                      const blob = new Blob(p.parts, {
+                        type: "application/octet-stream",
+                      });
+                      received(t, f, URL.createObjectURL(blob));
+                    }
+                    p.parts = [];
+                    clearTimeout(p.timeout);
+                    last = "";
+                    await act("done", t.id);
+                    sync();
+                    return;
+                  }
+                  if (
+                    !(ev.data instanceof ArrayBuffer) ||
+                    p.n + ev.data.byteLength > f.size ||
+                    (!w && p.n + ev.data.byteLength > 16777216)
+                  )
+                    throw Error("File size mismatch");
+                  if (w) await w.write(ev.data);
+                  else p.parts.push(ev.data);
+                  p.n += ev.data.byteLength;
+                  if (p.n - (p.lastAck || 0) >= 524288) {
+                    ch.send(String(p.n));
+                    p.lastAck = p.n;
+                  }
+                })
+                .catch((e) => fail(t.id, e));
+            };
+          };
+          await remote(pc, t, "offer");
+          await act("answer", t.id, {
+            sdp: await description(pc, await pc.createAnswer()),
+          });
+        }
+      };
+      run().catch((e) => fail(t.id, e));
+    }
+    function nativeWriter() {
+      let tid = "",
+        count = 0,
+        buffer = new Uint8Array(262144),
+        stopped = false;
+      function check(message) {
+        if (message) throw Error(message);
+      }
+      function flush() {
+        if (!count) return;
+        let raw = "";
+        for (let n = 0; n < count; n += 8192)
+          raw += String.fromCharCode(
+            ...buffer.subarray(n, Math.min(n + 8192, count)),
+          );
+        check(native.write(tid, btoa(raw)));
+        count = 0;
+      }
+      return {
+        start(id) {
+          if (!tid) {
+            tid = id;
+            check(native.begin(id));
+          }
+        },
+        async write(block) {
+          if (stopped) throw Error("Stopped");
+          let data = new Uint8Array(block);
+          if (count + data.length > buffer.length) flush();
+          buffer.set(data, count);
+          count += data.length;
+          if (count === buffer.length) flush();
+        },
+        async close() {
+          flush();
+          check(native.finish(tid));
+          buffer = null;
+        },
+        async abort() {
+          stopped = true;
+          if (tid) native.abort(tid);
+          buffer = null;
+        },
+      };
+    }
+    async function askFor(f) {
+      let w;
+      if (f.size > CAP) throw Error("Maximum file size: 50 GB");
+      if (native) w = nativeWriter();
+      else if (f.size > 16777216) {
+        if (!window.showSaveFilePicker) {
+          w = await temporaryWriter(f.size);
+        } else {
+          const handle = await showSaveFilePicker({
+            suggestedName: f.name,
+            startIn: "downloads",
+          });
+          w = await handle.createWritable();
+        }
+      }
+      try {
+        const id = await act("request", f.id);
+        targets.set(id, w || null);
+      } catch (e) {
+        if (w) await w.abort();
+        throw e;
+      }
+    }
+    const ios =
+      /iPhone|iPad|iPod/.test(ua) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    $("locationHint").textContent = native
+      ? "Files → Downloads → AirBridge"
+      : ios
+        ? "Safari → Downloads, or Files → Browse → Downloads."
+        : /Android/.test(ua)
+          ? "Chrome → ⋮ → Downloads, or Files → Downloads."
+          : /Mac/.test(ua)
+            ? "Chrome → Downloads → Show in Finder. Finder shortcut: ⌥⌘L."
+            : "Browser downloads: Ctrl+J → Show in folder.";
+    function received(t, f, url) {
+      const file = {
+        name: f.name,
+        peer: t.peer,
+        at: Date.now(),
+        size: f.size,
+        url,
+      };
+      saved.set(t.id, file);
+      if (url) {
+        const link = el("a");
+        link.href = url;
+        link.download = f.name;
+        link.hidden = true;
+        document.body.append(link);
+        link.click();
+        link.remove();
+      }
+      $("downloads").open = true;
+      drawDownloads();
+    }
+    const kinds = {
+      mp4: "video",
+      m4v: "video",
+      mov: "video",
+      webm: "video",
+      mp3: "audio",
+      wav: "audio",
+      m4a: "audio",
+      ogg: "audio",
+      jpg: "img",
+      jpeg: "img",
+      png: "img",
+      webp: "img",
+      gif: "img",
+      avif: "img",
+    };
+    $("closePreview").onclick = () => $("preview").close();
+    $("preview").onclose = () => $("media").replaceChildren();
+    function previewFile(file, type) {
+      let media = el(type);
+      media.src = file.url;
+      if (type !== "img") {
+        media.controls = true;
+        media.playsInline = true;
+      }
+      media.onerror = () =>
+        $("media").replaceChildren(
+          el("p", "Open this format from your browser downloads."),
+        );
+      $("previewTitle").textContent = file.name;
+      $("media").replaceChildren(media);
+      $("preview").showModal();
+    }
+    function when(at) {
+      return new Date(at).toLocaleString(undefined, {
+        month: "short",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+    }
+    function drawDownloads() {
+      const rows = [];
+      for (let [id, file] of [...saved].reverse()) {
+        const item = el("div", null, "item");
+        item.append(
+          el("strong", file.name),
+          el(
+            "small",
+            "From " +
+              file.peer +
+              " · " +
+              fmt(file.size) +
+              " · " +
+              when(file.at),
+          ),
+          el(
+            "small",
+            file.url
+              ? "Sent to browser · Check Downloads"
+              : "Saved to chosen location",
+          ),
+        );
+        let a = el("div", null, "actions");
+        if (native) a.append(button("Open", () => native.open(id)));
+        if (file.url) {
+          let type = kinds[file.name.split(".").pop().toLowerCase()];
+          if (["img", "video", "audio"].includes(type))
+            a.append(button("Open", () => previewFile(file, type)));
+          let link = el("a", "Download again");
+          link.href = file.url;
+          link.download = file.name;
+          a.append(link);
+        }
+        a.append(
+          button("Dismiss", () => {
+            if (file.url) URL.revokeObjectURL(file.url);
+            saved.delete(id);
+            drawDownloads();
+          }),
+        );
+        item.append(a);
+        rows.push(item);
+      }
+      $("downloadsTitle").textContent = "Downloads · " + rows.length;
+      $("downloads").hidden = !rows.length;
+      $("received").replaceChildren(...rows);
+    }
+    let lastRequests = "",
+      previousFeed = "";
+    function renderHistory(d) {
+      const rows = d.history || [];
+      $("historyTitle").textContent = "Room history · " + rows.length;
+      $("historyRows").replaceChildren();
+      for (let t of rows) {
+        const node = el("div", null, "item");
+        node.append(
+          el("strong", t.name),
+          el("small", t.from + " → " + t.to),
+          el(
+            "small",
+            (t.phase === "done" ? "Received" : t.phase) +
+              " · " +
+              fmt(t.size) +
+              " · " +
+              when(t.at),
+          ),
+        );
+        $("historyRows").append(node);
+      }
+      if (!rows.length)
+        $("historyRows").append(el("small", "No past transfers"));
+    }
+    function renderFeed(rows) {
+      $("feed").hidden = !rows;
+      $("activity").replaceChildren();
+      if (!rows) return;
+      const signature = rows
+        .map((t) => t.from + t.to + t.name + t.phase)
+        .join("|");
+      if (signature !== previousFeed && rows.length) $("feed").open = true;
+      previousFeed = signature;
+      $("feedTitle").textContent = "Room activity · " + rows.length;
+      for (const t of rows.slice().reverse()) {
+        const row = el("div", null, "item"),
+          label = {
+            ask: "Waiting for approval",
+            live: t.received
+              ? Math.floor((t.received * 100) / Math.max(1, t.size)) +
+                "% received"
+              : "Connecting…",
+            done: "Received",
+            declined: "Declined",
+            cancelled: "Cancelled",
+          };
+        row.append(
+          el("strong", t.from + " → " + t.to),
+          el("small", t.name + " · " + label[t.phase]),
+        );
+        if (t.phase === "live") {
+          const bar = el("progress");
+          bar.max = Math.max(1, t.size);
+          bar.value = t.received;
+          row.append(bar);
+        }
+        $("activity").append(row);
+      }
+      if (!rows.length)
+        $("activity").append(el("small", "No active transfers"));
+    }
+    function render(d) {
+      if (native) $("broadcast").checked = !!d.broadcast;
+      renderHistory(d);
+      renderFeed(d.activity);
+      let list = [],
+        requests = [],
+        ongoing = [];
+      const byId = new Map(d.files.map((f) => [f.id, f]));
+      $("me").textContent = "You: " + d.me;
+      $("peers").replaceChildren(...d.devices.map((n) => el("span", n)));
+      for (const f of d.files) {
+        const item = el("div", null, "item"),
+          row = el("div", null, "row"),
+          info = el("div");
+        info.append(
+          el("strong", f.name),
+          el("small", fmt(f.size) + " · " + (f.mine ? "You" : f.by)),
+        );
+        row.append(info);
+        item.append(row);
+        if (f.mine) {
+          let a = el("div", null, "actions");
+          a.append(
+            button(
+              f.open ? "Everyone · Change" : "Ask every time · Change",
+              () => {
+                if (
+                  f.open ||
+                  confirm(
+                    "Allow everyone in this room to download " +
+                      f.name +
+                      " without asking?",
+                  )
+                )
+                  return act("policy", f.id, { open: !f.open });
+              },
+            ),
+            button(
+              "Unshare",
+              async () => {
+                await act("remove", f.id);
+                local.delete(f.id);
+                for (let p of links.values())
+                  if (p.file.id === f.id) closePeer(p.id);
+              },
+              "red",
+            ),
+          );
+          item.append(a);
+        } else if (
+          !d.events.some(
+            (t) => t.file === f.id && ["ask", "live"].includes(t.phase),
+          ) &&
+          available
+        )
+          row.append(button(f.open ? "Download" : "Request", () => askFor(f)));
+        list.push(item);
+      }
+      for (let t of d.events) {
+        if (!["ask", "live"].includes(t.phase)) continue;
+        let f = byId.get(t.file);
+        if (!f) continue;
+        let item = el("div", null, "item");
+        if (t.phase === "ask" && t.sender) {
+          item.append(
+            el("strong", "Allow " + t.peer + " to download " + f.name + "?"),
+            el("small", fmt(f.size)),
+          );
+          let a = el("div", null, "actions");
+          a.append(
+            button("Allow once", () => act("allow", t.id), "blue"),
+            button("Decline", () => act("deny", t.id), "red"),
+          );
+          item.append(a);
+          requests.push(item);
+          continue;
+        }
+        if (saved.has(t.id)) continue;
+        item.append(el("strong", f.name));
+        const status = {
+          ask: "Waiting for approval",
+          live: "Connecting…",
+          done: t.sender ? "Sent" : "Received",
+          declined: "Declined",
+          cancelled: "Cancelled",
+        };
+        let tag = el(
+          "small",
+          (t.phase === "live"
+            ? t.sender
+              ? "↑ Uploading to "
+              : "↓ Downloading from "
+            : t.sender
+              ? "To "
+              : "From ") +
+            t.peer +
+            " · " +
+            (notices.get(t.id) || status[t.phase]),
+        );
+        item.append(tag);
+        if (["ask", "live"].includes(t.phase)) {
+          let b = el("progress");
+          b.id = "b" + t.id;
+          tag.id = "s" + t.id;
+          item.append(
+            b,
+            button("Cancel", () => cancel(t.id), "red"),
+          );
+        }
+        ongoing.push(item);
+      }
+      const sig = d.events
+        .filter((t) => ["ask", "live"].includes(t.phase))
+        .map((t) => t.id + t.phase)
+        .join();
+      if (sig !== lastRequests && sig) $("work").open = true;
+      lastRequests = sig;
+      $("work").hidden = !requests.length && !ongoing.length;
+      $("workTitle").textContent =
+        "Transfers · " + (requests.length + ongoing.length);
+      function group(id, rows) {
+        let target = $(id);
+        target.replaceChildren();
+        if (rows.length) {
+          let s = el("section");
+          s.append(...rows);
+          target.append(s);
+        }
+      }
+      group("asks", requests);
+      group("active", ongoing);
+      $("files").replaceChildren(
+        ...(list.length ? list : [el("small", "Nothing shared yet")]),
+      );
+    }
+    async function sync() {
+      if (polling || !connected) return;
+      polling = true;
+      try {
+        let raw = await api("state"),
+          d = JSON.parse(raw);
+        if (!connected) return;
+        if (broken) {
+          $("alert").textContent = "";
+          broken = false;
+        }
+        for (const [id, p] of links) {
+          if (!d.events.some((t) => t.id === id && t.phase === "live"))
+            closePeer(id);
+        }
+        for (const [id] of targets)
+          if (
+            d.events.some(
+              (t) => t.id === id && !["live", "ask"].includes(t.phase),
+            )
+          )
+            closePeer(id);
+        for (let t of d.events) {
+          if (t.phase !== "live") continue;
+          let f = d.files.find((x) => x.id === t.file);
+          if (!f) continue;
+          let p = links.get(t.id);
+          if (
+            !p &&
+            !notices.has(t.id) &&
+            ((t.sender && local.has(t.file)) ||
+              (!t.sender && t.sdp && targets.has(t.id)))
+          )
+            start(t, f);
+          else if (p && t.sender && t.sdp && !p.answered) {
+            p.answered = true;
+            remote(p.pc, t, "answer").catch((e) => fail(t.id, e));
+          }
+        }
+        if (raw !== last) {
+          last = raw;
+          render(d);
+        }
+        for (let p of links.values()) {
+          if (!p.sender) report(p);
+          let b = $("b" + p.id);
+          if (b && p.n) {
+            b.max = p.file.size;
+            b.value = p.n;
+            $("s" + p.id).textContent =
+              (p.sender ? "↑ Uploading to " : "↓ Downloading from ") +
+              p.peer +
+              " · " +
+              Math.floor((100 * p.n) / p.file.size) +
+              "% · " +
+              fmt(p.n) +
+              " / " +
+              fmt(p.file.size);
+          }
+        }
+      } catch (e) {
+        broken = true;
+        warn("Room unreachable. Check Wi-Fi.");
+      } finally {
+        polling = false;
+      }
+    }
+    $("join").onsubmit = async (e) => {
+      e.preventDefault();
+      try {
+        await api("join", {
+          name: $("name").value.trim(),
+          code: qr || $("code").value.trim(),
+        });
+        connected = true;
+        $("leave").hidden = false;
+        $("badge").hidden = true;
+        $("login").hidden = true;
+        $("room").hidden = false;
+        available = typeof RTCPeerConnection !== "undefined";
+        if (!available) {
+          warn("WebRTC unavailable in this browser.");
+          $("pickBtn").disabled = true;
+        }
+        sync();
+        pollTimer = setInterval(sync, 800);
+      } catch (err) {
+        $("error").textContent = err.message;
+      }
+    };
+    if (native) {
+      const info = JSON.parse(native.details());
+      $("network").textContent = info.ssid || "Host controls";
+      $("address").textContent = info.url + " · Code " + info.pin;
+      $("shareApp").onclick = () => native.control("shareApp");
+      $("hostPanel").hidden = false;
+      $("wifiQR").onclick = () => native.control("wifi");
+      $("roomQR").onclick = () => native.control("room");
+      $("hostHistory").onclick = () => native.control("history");
+      $("broadcast").onchange = () =>
+        native.control($("broadcast").checked ? "on" : "off");
+      $("leave").textContent = "End room";
+      $("name").value = "Android host";
+      $("code").required = false;
+      $("join").requestSubmit();
+    }
+  </script>
+</html>
