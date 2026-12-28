@@ -1,8 +1,8 @@
 # AirBridge
 
-## [↓ Download AirBridge for Android (v10 APK)](https://github.com/gagan86nagpal/airbridge/releases/download/v10/AirBridge.apk)
+## [↓ Download AirBridge for Android (v11 APK)](https://github.com/gagan86nagpal/airbridge/releases/download/v11/AirBridge.apk)
 
-**Android 13+ · [Release notes and SHA-256](https://github.com/gagan86nagpal/airbridge/releases/tag/v10) · Android device testing in progress**
+**Android 13+ · [Release notes and SHA-256](https://github.com/gagan86nagpal/airbridge/releases/tag/v11) · Android device testing in progress**
 
 Share files over local Wi-Fi with people nearby. Only the Android host needs the app. Everyone else can join from a browser on iPhone, Android, Mac or Windows.
 

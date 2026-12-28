@@ -15,6 +15,7 @@ import java.util.*;
 import org.json.*;
 
 public class Main extends Activity {
+  private static final String APP_LINK = "https://github.com/gagan86nagpal/airbridge";
   final int bg = 0xfff2f2f7,
       ink = 0xff101014,
       gray = 0xff62626b,
@@ -270,7 +271,7 @@ public class Main extends Activity {
         new Intent(Intent.ACTION_SEND)
             .setType("text/plain")
             .putExtra(Intent.EXTRA_SUBJECT, "AirBridge for Android")
-            .putExtra(Intent.EXTRA_TEXT, "https://github.com/gagan86nagpal/airbridge");
+            .putExtra(Intent.EXTRA_TEXT, APP_LINK);
     startActivity(Intent.createChooser(share, "Share AirBridge"));
   }
 
